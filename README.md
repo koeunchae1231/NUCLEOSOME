@@ -1,82 +1,177 @@
 # NUCLEOSOME
 
-Windows용 **로컬 문서 보안 보관함**입니다. JavaFX 화면에서 TXT·PDF를 등록하면, 같은 프로세스 안의 Spring Boot REST API가 문서마다 새 키로 암호화해 SQLite에 저장합니다. 버전 관리·복원, 휴지통, 개인정보 패턴 탐지, HMAC 감사 체인, 변조 탐지와 자동 잠금을 제공합니다.
+## 1. 프로젝트 소개
 
-Java 24 · JavaFX 24.0.2 · Spring Boot 3.5.7 · SQLite JDBC 3.45.3.0 · Bouncy Castle 1.83(Argon2id) · PDFBox 3.0.6 · Maven 3.9.11 · JUnit 5.10.2
+**문서 암호화와 무결성 검증을 지원하는 Windows 기반 로컬 문서 관리 프로그램임.**
+
+JavaFX 데스크톱 화면과 Spring Boot REST API, SQLite를 연동하여 문서 등록·검색·버전 관리·복원·감사 기록 기능을 구현했음.
+
+외부 서버에 원본 문서를 전송하지 않는 단일 사용자 로컬 보관함을 대상으로 함.
 
 ![문서 보관함](docs/desktop-library.png)
 
-| 과거 버전 열람 | PDF 미리보기(최소 창 1050×680) | 감사 기록 |
+| 버전 관리 | PDF 미리보기 | 감사 기록 |
 |---|---|---|
-| ![버전](docs/desktop-version.png) | ![PDF](docs/desktop-pdf.png) | ![감사](docs/desktop-audit.png) |
+| ![과거 버전 열람](docs/desktop-version.png) | ![PDF 미리보기](docs/desktop-pdf.png) | ![감사 기록](docs/desktop-audit.png) |
 
-## 핵심 기능
+## 2. 주요 기능
 
-| 영역 | 내용 |
+| 기능 | 구현 범위 |
 |---|---|
-| 인증 | 최초 1회 비밀번호 설정(10~128자), Argon2id(64 MiB·3회)로 키 유도, 실패 횟수 감사 기록, 10분 무활동 자동 잠금, 수동 잠금 |
-| 암호화 | 파일 본문, 파일명·폴더·태그 모두 AES-256-GCM. 버전마다 새 데이터 키, AAD에 문서 ID·버전·형식·시각 결합 |
-| 문서 | UTF-8 TXT·암호 없는 PDF(100쪽, 5 MiB 이하) 등록, 폴더·태그 분류, 이름·폴더·태그 검색 |
-| 버전 | 새 버전 추가, 과거 버전 열람, 과거 내용을 새 버전으로 복원(이력 보존), 낙관적 동시성(expected) |
-| 휴지통 | 이동·복원·영구 삭제(확인 대화상자) |
-| 탐지 | 이메일·전화번호·주민번호 형식·카드번호 후보 건수와 검사 한계 표시 |
-| 무결성 | 암호문·키 교체·메타데이터·감사 행 변경·끝 행 삭제를 탐지하면 422 응답 후 즉시 잠금 |
-| 로컬 API | 127.0.0.1 임의 포트, 실행별 채널 키 헤더, Origin 거부, Bearer 세션 |
+| 사용자 인증 | 최초 비밀번호 설정, Argon2id 기반 키 유도, 세션 인증, 수동·자동 잠금 |
+| 문서 관리 | TXT·PDF 등록 및 미리보기, 파일명·폴더·태그 검색 및 분류 |
+| 암호화 저장 | AES-256-GCM 기반 문서 본문 및 중요 메타데이터 암호화, 버전별 독립 데이터 키 |
+| 버전 관리 | 과거 버전 열람, 새 버전 등록, 기존 이력을 보존하는 복원, 동시 수정 충돌 검사 |
+| 휴지통 | 문서 이동·복원·영구 삭제 |
+| 개인정보 탐지 | 이메일·전화번호·주민등록번호 형식·카드번호 후보 탐지 및 검사 한계 표시 |
+| 데이터 무결성 | 암호문·키·메타데이터 변조 검증, 저장 전후 원본 바이트 대조 |
+| 감사 및 접근 통제 | HMAC 기반 감사 체인, 감사 기록 변경·끝 행 삭제 탐지, 로컬 API 채널 키 및 Bearer 세션 검증 |
 
-## 실행
+- UTF-8 TXT 및 암호가 설정되지 않은 PDF(100쪽 이하), 파일당 최대 5 MiB 지원.
+- 무결성 검증 실패 시 요청을 중단하고 저장소를 잠그는 구조임.
+- 문서 등록 시 암호화 사본을 저장하며 외부 원본은 변경하지 않음.
 
-**배포본**: [Releases](https://github.com/koeunchae1231/NUCLEOSOME/releases)에서 `NUCLEOSOME-Windows-x64-1.0.0.zip`을 받아 모두 풀고 `NUCLEOSOME\NUCLEOSOME.exe`를 실행합니다. JDK 설치, 관리자 권한, 서비스 설치가 필요 없습니다(`app`, `runtime` 폴더를 함께 유지).
+## 3. 시스템 구조
 
-1. 처음 실행하면 비밀번호를 두 번 입력해 저장소를 만듭니다. **비밀번호를 잃으면 문서를 복구할 수 없습니다.**
-2. **＋ 문서 등록**(Ctrl+O)으로 파일을 고르면 암호화 사본이 저장되고 자동으로 선택됩니다. 원본 파일은 그대로 남습니다.
-3. 오른쪽에서 폴더·태그를 고친 뒤 **분류 저장**. 검색창(Ctrl+F)은 이름·폴더·태그를 찾습니다.
-4. **새 버전 추가**로 같은 형식 파일을 올리고, 버전 목록에서 과거 버전을 고른 뒤 **이 버전으로 복원**하면 새 번호로 저장됩니다.
-5. **휴지통으로** → 휴지통 메뉴에서 **복원** 또는 **영구 삭제**.
-6. **감사 기록**에서 체인 검증 결과와 이벤트를 확인합니다. **지금 잠그기**(Ctrl+L) 또는 10분 무활동 시 잠깁니다. 사이드바에 남은 시간이 표시됩니다.
+```text
+JavaFX Desktop UI
+        |
+        v
+Spring Boot REST API (127.0.0.1)
+        |
+        v
+Controller / Service
+        |
+        +-- Crypto / Keys / Inspector
+        |
+        v
+Repository / JDBC
+        |
+        v
+SQLite
+```
 
-데이터 위치: `%USERPROFILE%\.nucleosome\portfolio\vault.sqlite` (같은 저장소의 중복 실행은 파일 잠금으로 막습니다).
+| 계층 | 역할 |
+|---|---|
+| UI | 사용자 입력, 문서 등록·열람, 버전 및 감사 기록 표시 |
+| Controller | REST 요청 처리 및 오류 응답 |
+| Service | 인증·세션 검증, 암복호화, 감사 검증, 트랜잭션 처리 |
+| Repository | JDBC 기반 DB 접근 및 데이터 저장 |
+| 보안 모듈 | 키 유도, 암호화·무결성 검증, 개인정보 패턴 탐지 |
 
-## 개발 · 시험
+화면과 API는 동일 JVM 내에서 동작하며, 모든 데이터베이스 접근은 백엔드 계층을 통해 수행함.
 
-필요 환경: Windows x64, JDK 24(`C:\Program Files\Java\jdk-24` 또는 `JAVA_HOME`), Maven 3.9(PATH). 개발 PC에 `target/verification`의 오프라인 Maven이 있으면 그것을, 없으면 PATH의 `mvn`을 사용합니다(첫 빌드에 Maven Central 필요). 프로젝트 루트에서:
+[시스템 아키텍처·데이터 흐름·ERD](docs/desktop-architecture.md), [REST API 명세](docs/desktop-api.md) 참고.
+
+## 4. 기술 스택
+
+| 구분 | 기술 |
+|---|---|
+| 언어 | Java 24 |
+| 데스크톱 | JavaFX 24.0.2 |
+| 백엔드 | Spring Boot 3.5.7, REST API |
+| 데이터베이스 | SQLite, JDBC 3.45.3.0 |
+| 보안 | AES-256-GCM, Argon2id, HMAC, Bouncy Castle 1.83 |
+| 문서 처리 | Apache PDFBox 3.0.6 |
+| 빌드·배포 | Maven 3.9.11, jpackage, PowerShell |
+| 검증 | JUnit 5.10.2, JavaFX UiProbe, SHA-256 |
+
+## 5. 정량 성과 및 검증
+
+2026-12-19 Windows 11 x64, JDK 24.0.2 환경에서 최종 버전을 검증했음.
+
+| 검증 항목 | 결과 |
+|---|---|
+| 자동화 테스트 | JUnit **15/15 통과** (통합 11개·단위 4개) |
+| 요구사항 검증 | 로컬 보관함 요구사항 **16/16 PASS** |
+| 문서 영속성 | JVM 재시작 후 이전 문서 내용·버전·태그 유지 확인 |
+| 암호화·무결성 | 원본 바이트 일치 및 암호문·키 교체·감사 기록 변조 탐지 확인 |
+| 접근 통제 | 인증 누락·잘못된 비밀번호·폐기된 세션 요청 차단 확인 |
+| 데스크톱 실행 | 실제 JavaFX 2회 연속 실행 및 배포본 내장 런타임에서 동일 시나리오 재검증 |
+| Windows 배포 | EXE 실행·SQLite 생성·정상 종료 확인 |
+| 배포 무결성 | ZIP 내 **252/252개 파일 SHA-256 일치** |
+
+동일 소스의 Linux 보조 검증에서도 JUnit 15개 통과를 확인했음.
+
+검증 결과는 정해진 시험 환경과 축소된 1.0 구현 범위에 한정되며, 외부 보안 인증이나 모든 공격에 대한 방어를 의미하지 않음.
+
+[요구사항별 검증 보고서](docs/desktop-validation.md) · [실행 요약](docs/final-summary.log) · [JUnit 결과](docs/final-junit.txt) · [산출물 해시](docs/desktop-hashes.sha256)
+
+## 6. 문제 해결 및 개선
+
+| 문제 | 개선 내용 |
+|---|---|
+| 통신 오류 이후 화면만 잠겨 재로그인이 어려운 문제 | 올바른 비밀번호로 로그인 시 기존 세션을 폐기하고 새 세션을 발급하는 복구 구조 구현 |
+| 문서 갱신 충돌이 서버 오류로 반환되는 문제 | 갱신 불일치를 HTTP 409로 처리하여 충돌과 내부 오류 구분 |
+| 검색·복원 이후 문서 선택이 사라지는 문제 | 작업 완료 후 대상 문서를 다시 선택하도록 화면 상태 관리 개선 |
+| ZIP 경로 구분자로 인한 일부 압축 도구의 호환성 문제 | 표준 경로 구분자 적용 및 모든 배포 항목의 해시 검증 |
+
+## 7. 설치 및 실행
+
+### Windows 배포본
+
+[NUCLEOSOME v1.0.0 Release](https://github.com/koeunchae1231/NUCLEOSOME/releases/tag/v1.0.0)에서 `NUCLEOSOME-Windows-x64-1.0.0.zip` 다운로드 가능.
+
+1. ZIP 전체 압축 해제.
+2. `NUCLEOSOME\NUCLEOSOME.exe` 실행.
+3. 최초 저장소 비밀번호 설정(10~128자).
+4. 문서 등록 및 보관함 사용.
+
+JDK 별도 설치나 관리자 권한 없이 실행 가능하며, `app`과 `runtime` 폴더는 함께 유지해야 함.
+
+저장 위치: `%USERPROFILE%\.nucleosome\portfolio\vault.sqlite`
+
+**비밀번호 분실 시 문서 복구가 불가능함.**
+
+### 개발 환경 및 검증
+
+Windows x64, JDK 24, Maven 3.9 환경에서 저장소 루트 기준 명령임.
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File desktop.ps1 build     # mvn clean package + JUnit 15개
-powershell -NoProfile -ExecutionPolicy Bypass -File desktop.ps1 smoke     # 실제 JavaFX 2회 실행(UiProbe)
-powershell -NoProfile -ExecutionPolicy Bypass -File desktop.ps1 package   # jpackage 앱 이미지
-powershell -NoProfile -ExecutionPolicy Bypass -File verify-windows.ps1    # EXE 기동·종료 + 번들 런타임 UI 재시험
-powershell -NoProfile -ExecutionPolicy Bypass -File desktop.ps1 release   # ZIP 생성 + 항목별 SHA-256 대조
-powershell -NoProfile -ExecutionPolicy Bypass -File desktop.ps1 run       # 개발용 실행
+powershell -NoProfile -ExecutionPolicy Bypass -File desktop.ps1 build
+powershell -NoProfile -ExecutionPolicy Bypass -File desktop.ps1 run
 ```
 
-`scripts\final-run.cmd`는 위 다섯 단계를 순서대로 실행하고 `docs\final-*.log`, `docs\final-summary.log`에 결과를 남깁니다. build는 `target/desktop`만 정리하며, 실행 중인 앱을 먼저 닫아야 합니다. 직접 실행: `mvn clean package` 후 `java --enable-native-access=ALL-UNNAMED -jar target/desktop/app/nucleosome-1.0.0.jar`.
-
-## 구조
-
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File desktop.ps1 smoke
+powershell -NoProfile -ExecutionPolicy Bypass -File desktop.ps1 package
+powershell -NoProfile -ExecutionPolicy Bypass -File verify-windows.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File desktop.ps1 release
 ```
+
+최초 빌드에는 Maven 의존성 다운로드가 필요할 수 있음. 전체 검증은 `scripts\final-run.cmd`를 통해 실행 가능.
+
+## 8. 보안 범위 및 한계
+
+- 단일 사용자 로컬 앱이며 UI와 API는 동일 JVM·OS 권한을 사용함. 로컬 HTTP에는 TLS를 적용하지 않음.
+- SQLite 전체 파일 암호화가 아닌 문서 본문 및 중요 메타데이터 단위 암호화 방식임.
+- 관리자·동일 사용자 권한의 악성 프로세스·메모리 덤프·DB 전체 롤백에 대한 방어는 보장하지 않음.
+- 개인정보 탐지는 추출 가능한 텍스트의 패턴 후보를 표시하는 기능이며, OCR·이미지·첨부파일 검사는 지원하지 않음. 탐지 정확도에 대한 정량 평가는 수행하지 않았음.
+- 영구 삭제는 논리 삭제이며 저장 장치 수준의 완전 소거를 의미하지 않음.
+- 서비스 권한 격리, 외부 문서 변환, 비식별화, 온라인 공유, TOTP, 복구 키, 자동 백업은 현재 구현 범위에서 제외함.
+- 실제 파일 선택 창의 수동 조작, 다른 PC·DPI, 장시간 부하는 별도 검증이 필요함. 배포본에는 코드 서명 및 설치 프로그램이 없음.
+
+## 9. 프로젝트 구조 및 문서
+
+```text
 src/main/java/com/nucleosome/
-  ui/     Launcher · SetupWizard(JavaFX 화면) · DesktopApi(HttpClient) · Theme
-  local/  LocalServer(Spring Boot·채널 필터) · VaultController(REST) · VaultService(세션·정책·트랜잭션)
-          VaultRepository(JDBC·SQLite) · Crypto(AES-GCM·HMAC) · Keys(Argon2id) · Inspector(PDFBox·탐지)
+|-- ui/          JavaFX 화면 및 로컬 API 클라이언트
+`-- local/       REST API, 서비스, 암호화, JDBC 저장소
 src/test/java/com/nucleosome/
-  local/  DesktopIntegrationTest(11) · InspectorTest(4)     ui/ UiProbe(실제 JavaFX 시나리오)
-scripts/  final-run.cmd · final-run.ps1 (빌드→JavaFX→패키지→EXE→ZIP 연속 검증)
-docs/     아키텍처 · API · 검증 보고서 · 면접 설명서 · 실행 로그 · 스크린샷
+|-- local/       통합·단위 테스트
+`-- ui/          JavaFX 실행 검증
+scripts/         전체 빌드 및 배포 검증
+docs/            설계 문서, 검증 보고서, 실행 로그
+tech-validation/ 초기 기술 검증 자료
 ```
 
-## 보안 범위와 한계
+| 문서 | 내용 |
+|---|---|
+| [시스템 설계](docs/desktop-architecture.md) | 아키텍처, 데이터 흐름, ERD, 보안 설계 |
+| [API 명세](docs/desktop-api.md) | REST API 요청·응답 및 오류 처리 |
+| [검증 보고서](docs/desktop-validation.md) | 요구사항별 판정, 시험 환경, 검증 근거 및 한계 |
+| [핵심 기술 설명](docs/desktop-interview.md) | 주요 구현 기술과 설계 근거 |
+| [초기 설계](NUCLEOSOME_CODEX_ONE_SHOT.md) · [추적표](docs/implementation-matrix.md) | 초기 설계 범위 및 개발 이력 |
+| [이전 기술 검증](tech-validation/) · [합성 데모](docs/review-readme.md) · [인계 기록](docs/handoff.md) | 이전 단계 자료(현재 1.0 검증과 별도) |
 
-포트폴리오용 단일 사용자 로컬 앱입니다. 앱과 API는 같은 사용자 권한·JVM을 쓰며, 운영체제 침해·관리자·메모리 덤프·DB 전체 롤백 공격은 막지 못합니다. 탐지는 추출된 텍스트의 패턴 후보이며 PDF 이미지·스캔·첨부는 검사하지 않습니다. OCR, 비식별화, 외부 변환, 온라인 공유, TOTP, 복구 키, 자동 백업, Windows 서비스 격리·IPC는 **축소 범위에서 제외**했습니다. 자세한 내용은 아래 문서에 있습니다.
-
-## 문서
-
-- [시스템 아키텍처 · 데이터 흐름 · ERD](docs/desktop-architecture.md)
-- [REST API 명세](docs/desktop-api.md)
-- [요구사항별 검증 보고서](docs/desktop-validation.md) — 실행 로그: [요약](docs/final-summary.log) · [Maven](docs/final-build.log) · [JUnit](docs/final-junit.txt) · [JavaFX](docs/final-smoke.log) · [EXE](docs/final-exe.log) · [ZIP](docs/final-release.log) · [해시](docs/desktop-hashes.sha256)
-- [면접 대비 핵심 기술 설명서](docs/desktop-interview.md)
-
-설계·이력 자료: 초기 [설계](NUCLEOSOME_CODEX_ONE_SHOT.md), 요구사항 기준서·시스템 설계도(docx), [과거 합성 데모](docs/review-readme.md)(`src/review`, `review-pom.xml`), [기술 검증](tech-validation/), [기존 81개 요구사항 추적표](docs/implementation-matrix.md), [이전 인계](docs/handoff.md).
-
-## 공개 저장소에서 제외한 것
-
-로컬 DB·시험용 저장소, 빌드 산출물과 Maven 캐시(`target/`), 실행 ZIP(→ Releases), IDE 설정, `tech-validation/evidence`(시험 DB·키 파일·실행 파일·환경 로그), 이전 단계의 원시 로그. 업로드 전 키·토큰·비밀번호·이메일·사용자 경로·계정 SID 패턴을 검사했고, 시험 스크립트 예시의 실제 계정 SID 1건은 자리표시자로 바꿨습니다. 기술 검증 문서가 `evidence/` 파일을 가리키는 곳은 로컬 보존본 기준입니다.
+로컬 DB·키·시험 저장소·빌드 산출물·개발 환경 정보는 공개 저장소에서 제외했음. 이전 기술 검증의 `evidence/` 참조는 로컬 보존본 기준임.

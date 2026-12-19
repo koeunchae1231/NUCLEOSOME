@@ -1,0 +1,100 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/D:/Projects/NUCLEOSOME/target/verification/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.nucleosome:nucleosome >----------------------
+[INFO] Building nucleosome 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ nucleosome ---
+[INFO] Deleting D:\Projects\NUCLEOSOME\target\desktop
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ nucleosome ---
+[INFO] Copying 2 resources from src\main\resources to target\desktop\classes
+[INFO] Copying 1 resource from  to target\desktop\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ nucleosome ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 11 source files with javac [debug release 24] to target\desktop\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ nucleosome ---
+[INFO] skip non existing resourceDirectory D:\Projects\NUCLEOSOME\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ nucleosome ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug release 24] to target\desktop\test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ nucleosome ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.nucleosome.local.DesktopIntegrationTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.70 s -- in com.nucleosome.local.DesktopIntegrationTest
+[INFO] Running com.nucleosome.local.InspectorTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.nucleosome.local.InspectorTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ nucleosome ---
+[INFO] Building jar: D:\Projects\NUCLEOSOME\target\desktop\app\nucleosome-1.0.0.jar
+[INFO] 
+[INFO] --- dependency:3.7.0:copy-dependencies (runtime) @ nucleosome ---
+[INFO] Copying artifact 'org.springframework.boot:spring-boot-starter-web:jar:3.5.7:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\springframework\boot\spring-boot-starter-web\3.5.7\spring-boot-starter-web-3.5.7.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\spring-boot-starter-web-3.5.7.jar
+[INFO] Copying artifact 'org.springframework.boot:spring-boot-starter:jar:3.5.7:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\springframework\boot\spring-boot-starter\3.5.7\spring-boot-starter-3.5.7.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\spring-boot-starter-3.5.7.jar
+[INFO] Copying artifact 'org.springframework.boot:spring-boot:jar:3.5.7:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\springframework\boot\spring-boot\3.5.7\spring-boot-3.5.7.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\spring-boot-3.5.7.jar
+[INFO] Copying artifact 'org.springframework.boot:spring-boot-autoconfigure:jar:3.5.7:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\springframework\boot\spring-boot-autoconfigure\3.5.7\spring-boot-autoconfigure-3.5.7.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\spring-boot-autoconfigure-3.5.7.jar
+[INFO] Copying artifact 'org.springframework.boot:spring-boot-starter-logging:jar:3.5.7:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\springframework\boot\spring-boot-starter-logging\3.5.7\spring-boot-starter-logging-3.5.7.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\spring-boot-starter-logging-3.5.7.jar
+[INFO] Copying artifact 'ch.qos.logback:logback-classic:jar:1.5.20:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\ch\qos\logback\logback-classic\1.5.20\logback-classic-1.5.20.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\logback-classic-1.5.20.jar
+[INFO] Copying artifact 'ch.qos.logback:logback-core:jar:1.5.20:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\ch\qos\logback\logback-core\1.5.20\logback-core-1.5.20.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\logback-core-1.5.20.jar
+[INFO] Copying artifact 'org.slf4j:slf4j-api:jar:2.0.17:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\slf4j\slf4j-api\2.0.17\slf4j-api-2.0.17.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\slf4j-api-2.0.17.jar
+[INFO] Copying artifact 'org.apache.logging.log4j:log4j-to-slf4j:jar:2.24.3:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\apache\logging\log4j\log4j-to-slf4j\2.24.3\log4j-to-slf4j-2.24.3.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\log4j-to-slf4j-2.24.3.jar
+[INFO] Copying artifact 'org.apache.logging.log4j:log4j-api:jar:2.24.3:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\apache\logging\log4j\log4j-api\2.24.3\log4j-api-2.24.3.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\log4j-api-2.24.3.jar
+[INFO] Copying artifact 'org.slf4j:jul-to-slf4j:jar:2.0.17:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\slf4j\jul-to-slf4j\2.0.17\jul-to-slf4j-2.0.17.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\jul-to-slf4j-2.0.17.jar
+[INFO] Copying artifact 'jakarta.annotation:jakarta.annotation-api:jar:2.1.1:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\jakarta\annotation\jakarta.annotation-api\2.1.1\jakarta.annotation-api-2.1.1.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\jakarta.annotation-api-2.1.1.jar
+[INFO] Copying artifact 'org.springframework:spring-core:jar:6.2.12:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\springframework\spring-core\6.2.12\spring-core-6.2.12.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\spring-core-6.2.12.jar
+[INFO] Copying artifact 'org.springframework:spring-jcl:jar:6.2.12:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\springframework\spring-jcl\6.2.12\spring-jcl-6.2.12.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\spring-jcl-6.2.12.jar
+[INFO] Copying artifact 'org.yaml:snakeyaml:jar:2.4:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\yaml\snakeyaml\2.4\snakeyaml-2.4.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\snakeyaml-2.4.jar
+[INFO] Copying artifact 'org.springframework.boot:spring-boot-starter-json:jar:3.5.7:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\springframework\boot\spring-boot-starter-json\3.5.7\spring-boot-starter-json-3.5.7.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\spring-boot-starter-json-3.5.7.jar
+[INFO] Copying artifact 'com.fasterxml.jackson.core:jackson-databind:jar:2.19.2:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\com\fasterxml\jackson\core\jackson-databind\2.19.2\jackson-databind-2.19.2.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\jackson-databind-2.19.2.jar
+[INFO] Copying artifact 'com.fasterxml.jackson.core:jackson-annotations:jar:2.19.2:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\com\fasterxml\jackson\core\jackson-annotations\2.19.2\jackson-annotations-2.19.2.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\jackson-annotations-2.19.2.jar
+[INFO] Copying artifact 'com.fasterxml.jackson.core:jackson-core:jar:2.19.2:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\com\fasterxml\jackson\core\jackson-core\2.19.2\jackson-core-2.19.2.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\jackson-core-2.19.2.jar
+[INFO] Copying artifact 'com.fasterxml.jackson.datatype:jackson-datatype-jdk8:jar:2.19.2:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\com\fasterxml\jackson\datatype\jackson-datatype-jdk8\2.19.2\jackson-datatype-jdk8-2.19.2.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\jackson-datatype-jdk8-2.19.2.jar
+[INFO] Copying artifact 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:jar:2.19.2:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.19.2\jackson-datatype-jsr310-2.19.2.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\jackson-datatype-jsr310-2.19.2.jar
+[INFO] Copying artifact 'com.fasterxml.jackson.module:jackson-module-parameter-names:jar:2.19.2:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\com\fasterxml\jackson\module\jackson-module-parameter-names\2.19.2\jackson-module-parameter-names-2.19.2.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\jackson-module-parameter-names-2.19.2.jar
+[INFO] Copying artifact 'org.springframework.boot:spring-boot-starter-tomcat:jar:3.5.7:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\springframework\boot\spring-boot-starter-tomcat\3.5.7\spring-boot-starter-tomcat-3.5.7.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\spring-boot-starter-tomcat-3.5.7.jar
+[INFO] Copying artifact 'org.apache.tomcat.embed:tomcat-embed-core:jar:10.1.48:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\apache\tomcat\embed\tomcat-embed-core\10.1.48\tomcat-embed-core-10.1.48.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\tomcat-embed-core-10.1.48.jar
+[INFO] Copying artifact 'org.apache.tomcat.embed:tomcat-embed-el:jar:10.1.48:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\apache\tomcat\embed\tomcat-embed-el\10.1.48\tomcat-embed-el-10.1.48.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\tomcat-embed-el-10.1.48.jar
+[INFO] Copying artifact 'org.apache.tomcat.embed:tomcat-embed-websocket:jar:10.1.48:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\apache\tomcat\embed\tomcat-embed-websocket\10.1.48\tomcat-embed-websocket-10.1.48.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\tomcat-embed-websocket-10.1.48.jar
+[INFO] Copying artifact 'org.springframework:spring-web:jar:6.2.12:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\springframework\spring-web\6.2.12\spring-web-6.2.12.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\spring-web-6.2.12.jar
+[INFO] Copying artifact 'org.springframework:spring-beans:jar:6.2.12:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\springframework\spring-beans\6.2.12\spring-beans-6.2.12.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\spring-beans-6.2.12.jar
+[INFO] Copying artifact 'io.micrometer:micrometer-observation:jar:1.14.12:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\io\micrometer\micrometer-observation\1.14.12\micrometer-observation-1.14.12.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\micrometer-observation-1.14.12.jar
+[INFO] Copying artifact 'io.micrometer:micrometer-commons:jar:1.14.12:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\io\micrometer\micrometer-commons\1.14.12\micrometer-commons-1.14.12.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\micrometer-commons-1.14.12.jar
+[INFO] Copying artifact 'org.springframework:spring-webmvc:jar:6.2.12:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\springframework\spring-webmvc\6.2.12\spring-webmvc-6.2.12.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\spring-webmvc-6.2.12.jar
+[INFO] Copying artifact 'org.springframework:spring-aop:jar:6.2.12:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\springframework\spring-aop\6.2.12\spring-aop-6.2.12.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\spring-aop-6.2.12.jar
+[INFO] Copying artifact 'org.springframework:spring-context:jar:6.2.12:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\springframework\spring-context\6.2.12\spring-context-6.2.12.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\spring-context-6.2.12.jar
+[INFO] Copying artifact 'org.springframework:spring-expression:jar:6.2.12:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\springframework\spring-expression\6.2.12\spring-expression-6.2.12.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\spring-expression-6.2.12.jar
+[INFO] Copying artifact 'org.openjfx:javafx-controls:jar:24.0.2:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\openjfx\javafx-controls\24.0.2\javafx-controls-24.0.2.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\javafx-controls-24.0.2.jar
+[INFO] Copying artifact 'org.openjfx:javafx-controls:jar:win:24.0.2:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\openjfx\javafx-controls\24.0.2\javafx-controls-24.0.2-win.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\javafx-controls-24.0.2-win.jar
+[INFO] Copying artifact 'org.openjfx:javafx-graphics:jar:24.0.2:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\openjfx\javafx-graphics\24.0.2\javafx-graphics-24.0.2.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\javafx-graphics-24.0.2.jar
+[INFO] Copying artifact 'org.openjfx:javafx-graphics:jar:win:24.0.2:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\openjfx\javafx-graphics\24.0.2\javafx-graphics-24.0.2-win.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\javafx-graphics-24.0.2-win.jar
+[INFO] Copying artifact 'org.openjfx:javafx-base:jar:24.0.2:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\openjfx\javafx-base\24.0.2\javafx-base-24.0.2.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\javafx-base-24.0.2.jar
+[INFO] Copying artifact 'org.openjfx:javafx-base:jar:win:24.0.2:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\openjfx\javafx-base\24.0.2\javafx-base-24.0.2-win.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\javafx-base-24.0.2-win.jar
+[INFO] Copying artifact 'org.xerial:sqlite-jdbc:jar:3.45.3.0:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\xerial\sqlite-jdbc\3.45.3.0\sqlite-jdbc-3.45.3.0.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\sqlite-jdbc-3.45.3.0.jar
+[INFO] Copying artifact 'org.bouncycastle:bcprov-jdk18on:jar:1.83:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\bouncycastle\bcprov-jdk18on\1.83\bcprov-jdk18on-1.83.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\bcprov-jdk18on-1.83.jar
+[INFO] Copying artifact 'org.apache.pdfbox:pdfbox:jar:3.0.6:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\apache\pdfbox\pdfbox\3.0.6\pdfbox-3.0.6.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\pdfbox-3.0.6.jar
+[INFO] Copying artifact 'org.apache.pdfbox:pdfbox-io:jar:3.0.6:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\apache\pdfbox\pdfbox-io\3.0.6\pdfbox-io-3.0.6.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\pdfbox-io-3.0.6.jar
+[INFO] Copying artifact 'org.apache.pdfbox:fontbox:jar:3.0.6:compile' (D:\Projects\NUCLEOSOME\target\verification\m2\org\apache\pdfbox\fontbox\3.0.6\fontbox-3.0.6.jar) to D:\Projects\NUCLEOSOME\target\desktop\app\fontbox-3.0.6.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  26.942 s
+[INFO] Finished at: 2026-12-19T22:35:28+09:00
+[INFO] ------------------------------------------------------------------------

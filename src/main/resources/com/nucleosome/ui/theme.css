@@ -1,0 +1,241 @@
+/* Shared palette and semantic roles. Apply Theme to scenes and dialog panes. */
+.nucleosome-theme {
+    -nu-primary: #805037;
+    -nu-secondary: #A46F50;
+    -nu-accent: #CD9872;
+    -nu-soft: #F1D4BE;
+    -nu-surface: #FAE8DB;
+    -nu-background: #FFF9F3;
+    -nu-selected: #F8E2D5;
+    -nu-border: #EBD7C8;
+    -nu-ink: derive(-nu-primary, -53%);
+    -nu-muted: derive(-nu-primary, -20%);
+    -nu-panel: derive(-nu-background, 2.3%);
+    -fx-base: -nu-background;
+    -fx-background: -nu-background;
+    -fx-accent: -nu-primary;
+    -fx-focus-color: -nu-primary;
+    -fx-faint-focus-color: transparent;
+    -fx-font-family: "Malgun Gothic";
+    -fx-font-size: 14px;
+    -fx-background-color: -nu-background;
+}
+
+.nucleosome-theme .label { -fx-text-fill: -nu-ink; }
+.nucleosome-theme .text { -fx-font-smoothing-type: gray; }
+.nucleosome-theme .muted,
+.nucleosome-theme .page-description,
+.nucleosome-theme .document-format { -fx-text-fill: -nu-muted; }
+.nucleosome-theme .muted,
+.nucleosome-theme .document-format { -fx-font-size: 13px; }
+
+.nucleosome-theme .workspace { -fx-padding: 34 32 32 32; }
+.nucleosome-theme .workspace-scroll,
+.nucleosome-theme .workspace-scroll > .viewport {
+    -fx-background-color: -nu-background;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+.nucleosome-theme .page-title { -fx-font-size: 32px; -fx-font-weight: bold; }
+.nucleosome-theme .page-description { -fx-font-size: 14px; }
+.nucleosome-theme .panel {
+    -fx-background-color: -nu-panel;
+    -fx-background-radius: 16;
+    -fx-border-color: -nu-border;
+    -fx-border-radius: 16;
+    -fx-padding: 20;
+}
+.nucleosome-theme .panel-title { -fx-font-size: 17px; -fx-font-weight: bold; }
+.nucleosome-theme .table-card { -fx-min-width: 450; }
+.nucleosome-theme .inspector {
+    -fx-min-width: 220;
+    -fx-pref-width: 220;
+    -fx-max-width: 220;
+    -fx-spacing: 11;
+}
+.nucleosome-theme .file-tile {
+    -fx-background-color: -nu-surface;
+    -fx-background-radius: 12;
+    -fx-min-height: 88;
+}
+.nucleosome-theme .file-extension {
+    -fx-text-fill: -nu-primary;
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+}
+.nucleosome-theme .inspector-title,
+.dialog-pane.nucleosome-theme > .header-panel .label { -fx-font-size: 19px; -fx-font-weight: bold; }
+.nucleosome-theme .metadata-value { -fx-font-weight: bold; }
+.nucleosome-theme .separator .line {
+    -fx-border-color: -nu-border transparent transparent transparent;
+    -fx-border-insets: 0;
+}
+
+.nucleosome-theme .button {
+    -fx-background-color: -nu-background;
+    -fx-background-insets: 0;
+    -fx-background-radius: 9;
+    -fx-border-color: -nu-border;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 9;
+    -fx-padding: 8 14;
+    -fx-min-height: 36;
+    -fx-text-fill: -nu-primary;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.nucleosome-theme .button:hover { -fx-background-color: -nu-surface; }
+.nucleosome-theme .button:pressed { -fx-background-color: -nu-soft; }
+.nucleosome-theme .button:focused { -fx-border-color: -nu-primary; }
+.nucleosome-theme .button.button-primary {
+    -fx-background-color: -nu-primary;
+    -fx-border-color: -nu-primary;
+    -fx-text-fill: -nu-background;
+}
+.nucleosome-theme .button.button-primary:hover { -fx-background-color: derive(-nu-primary, -12%); }
+.nucleosome-theme .button.button-primary:pressed { -fx-background-color: derive(-nu-primary, -22%); }
+.nucleosome-theme .button.button-primary:focused {
+    -fx-border-color: -nu-soft;
+}
+.nucleosome-theme .button:disabled,
+.nucleosome-theme .button.button-primary:disabled {
+    -fx-opacity: 1;
+    -fx-background-color: -nu-surface;
+    -fx-border-color: -nu-border;
+    -fx-text-fill: -nu-primary;
+    -fx-cursor: default;
+}
+
+.nucleosome-theme .text-input {
+    -fx-background-color: -nu-background;
+    -fx-background-insets: 0;
+    -fx-background-radius: 9;
+    -fx-border-color: -nu-border;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 9;
+    -fx-min-height: 36;
+    -fx-padding: 8 11;
+    -fx-text-fill: -nu-ink;
+    -fx-prompt-text-fill: -nu-muted;
+    -fx-highlight-fill: -nu-soft;
+    -fx-highlight-text-fill: -nu-ink;
+}
+.nucleosome-theme .text-input:hover { -fx-border-color: -nu-accent; }
+.nucleosome-theme .text-input:focused { -fx-border-color: -nu-primary; }
+.nucleosome-theme .text-input:disabled { -fx-background-color: -nu-surface; -fx-opacity: .78; }
+
+.nucleosome-theme .sidebar {
+    -fx-background-color: -nu-surface;
+    -fx-border-color: transparent -nu-border transparent transparent;
+}
+.nucleosome-theme .sidebar-brand {
+    -fx-background-color: -nu-background;
+    -fx-border-color: transparent transparent -nu-border transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 14;
+}
+.nucleosome-theme .sidebar-body { -fx-padding: 17 16 20 16; }
+.nucleosome-theme .brand-name { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: -nu-primary; }
+.nucleosome-theme .section-caption { -fx-padding: 0 0 0 10; -fx-font-weight: bold; -fx-text-fill: -nu-muted; }
+
+.nucleosome-theme .list-view,
+.nucleosome-theme .table-view {
+    -fx-background-color: -nu-panel;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10;
+    -fx-border-color: -nu-border;
+    -fx-border-radius: 10;
+    -fx-padding: 1;
+}
+.nucleosome-theme .list-view:focused,
+.nucleosome-theme .table-view:focused { -fx-border-color: -nu-primary; }
+.nucleosome-theme .list-cell {
+    -fx-background-color: transparent;
+    -fx-background-insets: 2;
+    -fx-background-radius: 8;
+    -fx-text-fill: -nu-ink;
+    -fx-padding: 5 10;
+}
+.nucleosome-theme .list-cell:filled:hover { -fx-background-color: -nu-background; }
+.nucleosome-theme .list-cell:filled:selected,
+.nucleosome-theme .list-cell:filled:selected:hover {
+    -fx-background-color: -nu-selected;
+    -fx-text-fill: -nu-primary;
+    -fx-font-weight: bold;
+}
+.nucleosome-theme .sidebar-list { -fx-background-color: transparent; -fx-border-color: transparent; }
+.nucleosome-theme .sidebar-list:focused { -fx-border-color: -nu-primary; }
+.nucleosome-theme .sidebar-list .list-cell:filled:selected {
+    -fx-border-color: transparent transparent transparent -nu-secondary;
+    -fx-border-insets: 7 0 7 4;
+    -fx-border-width: 0 0 0 2;
+    -fx-padding: 5 12;
+}
+.nucleosome-theme .table-view .column-header-background,
+.nucleosome-theme .table-view .column-header,
+.nucleosome-theme .table-view .filler {
+    -fx-background-color: -nu-surface;
+    -fx-background-insets: 0;
+}
+.nucleosome-theme .table-view .column-header-background { -fx-background-radius: 9 9 0 0; }
+.nucleosome-theme .table-view .column-header { -fx-background-color: transparent; -fx-size: 38; }
+.nucleosome-theme .table-view .column-header:hover { -fx-background-color: -nu-soft; }
+.nucleosome-theme .table-view .column-header .label {
+    -fx-alignment: center-left;
+    -fx-padding: 0 0 0 11;
+    -fx-text-fill: -nu-primary;
+}
+.nucleosome-theme .table-view .column-header .arrow { -fx-background-color: -nu-primary; }
+.nucleosome-theme .table-row-cell {
+    -fx-background-color: -nu-panel;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-insets: 2 3 2 5;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+}
+.nucleosome-theme .table-row-cell:filled:hover { -fx-background-color: -nu-background; }
+.nucleosome-theme .table-row-cell:filled:selected,
+.nucleosome-theme .table-row-cell:filled:selected:hover {
+    -fx-background-color: -nu-primary, -nu-selected;
+    -fx-background-insets: 0, 0 0 0 4;
+}
+.nucleosome-theme .table-view:focus-visible .table-row-cell:filled:focused {
+    -fx-border-color: -nu-primary;
+    -fx-border-style: dashed;
+}
+.nucleosome-theme .table-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent -nu-border transparent;
+    -fx-border-insets: 0;
+    -fx-padding: 0 10 0 11;
+    -fx-alignment: center-left;
+    -fx-text-fill: -nu-ink;
+}
+.nucleosome-theme .table-row-cell:empty .table-cell { -fx-border-color: transparent; }
+.nucleosome-theme .table-cell.date-column { -fx-text-fill: -nu-muted; }
+.nucleosome-theme .document-name { -fx-font-weight: bold; }
+
+.nucleosome-theme .status-badge {
+    -fx-background-color: -nu-selected;
+    -fx-background-radius: 20;
+    -fx-padding: 4 9;
+    -fx-text-fill: -nu-muted;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-border-color: -nu-border;
+    -fx-border-radius: 20;
+}
+.nucleosome-theme .status-ready { -fx-background-color: -nu-soft; }
+.nucleosome-theme .status-review { -fx-background-color: -nu-surface; }
+.nucleosome-theme .status-muted { -fx-background-color: -nu-background; }
+
+.dialog-pane.nucleosome-theme {
+    -fx-background-color: -nu-background;
+    -fx-border-color: -nu-border;
+    -fx-pref-width: 380;
+}
+.dialog-pane.nucleosome-theme > .header-panel { -fx-background-color: -nu-surface; -fx-padding: 20; }
+.dialog-pane.nucleosome-theme > .header-panel .label { -fx-padding: 0; }
+.dialog-pane.nucleosome-theme > .content { -fx-padding: 18 20 4 20; }
+.dialog-pane.nucleosome-theme > .button-bar > .container { -fx-padding: 12 20 16 20; }

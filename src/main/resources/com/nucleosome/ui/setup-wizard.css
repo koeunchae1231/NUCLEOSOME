@@ -1,0 +1,113 @@
+.nucleosome-theme .wizard-step {
+    -fx-font-size: 13px;
+    -fx-text-fill: -nu-primary;
+    -fx-padding: 9 10 9 12;
+    -fx-background-radius: 8;
+    -fx-border-width: 0 0 0 3;
+    -fx-border-color: transparent;
+}
+.nucleosome-theme .wizard-step-current {
+    -fx-background-color: -nu-selected;
+    -fx-border-color: transparent transparent transparent -nu-primary;
+    -fx-font-weight: bold;
+}
+.nucleosome-theme .wizard-step-visited {
+    -fx-background-color: -nu-background;
+    -fx-border-color: transparent transparent transparent -nu-accent;
+}
+.nucleosome-theme .wizard-qr-placeholder {
+    -fx-background-color: -nu-surface;
+    -fx-border-color: -nu-border;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-text-fill: -nu-primary;
+    -fx-font-size: 13px;
+    -fx-alignment: center;
+}
+
+/* Wizard-only refinement; shared Theme v1.0 remains unchanged. */
+.nucleosome-theme .wizard-sidebar {
+    -fx-padding: 10 9 12 9;
+}
+.nucleosome-theme .wizard-brand-card {
+    -fx-background-color: -nu-background;
+    -fx-background-radius: 12;
+    -fx-border-color: -nu-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-padding: 8 12;
+}
+.nucleosome-theme .wizard-sidebar .wizard-step {
+    -fx-background-radius: 9;
+    -fx-border-radius: 9;
+}
+.nucleosome-theme .wizard-sidebar .section-caption {
+    -fx-padding: 0 0 1 8;
+}
+.nucleosome-theme .wizard-workspace { -fx-padding: 24 30 22 30; }
+.nucleosome-theme .wizard-notice {
+    -fx-background-color: -nu-surface;
+    -fx-background-radius: 8;
+    -fx-padding: 7 10;
+    -fx-text-fill: -nu-muted;
+}
+.nucleosome-theme .wizard-panel { -fx-padding: 15 18; }
+.nucleosome-theme .wizard-field-label { -fx-font-weight: bold; }
+
+/* 1.0 final UI polish — layout and state roles only; Theme v1.0 palette, logo and font are unchanged. */
+.nucleosome-theme .library-page { -fx-spacing: 10; -fx-padding: 16 26 14 26; }
+.nucleosome-theme .library-page .page-title { -fx-font-size: 26px; }
+.nucleosome-theme .nav-button { -fx-alignment: center-left; -fx-padding: 9 16; }
+.nucleosome-theme .idle-status { -fx-padding: 0 0 4 4; -fx-line-spacing: 2; }
+.nucleosome-theme .detail-panel { -fx-padding: 14 18 12 18; }
+.nucleosome-theme .type-badge {
+    -fx-background-color: -nu-soft;
+    -fx-text-fill: -nu-primary;
+    -fx-padding: 2 8;
+    -fx-font-size: 11px;
+}
+.nucleosome-theme .field-caption { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: -nu-muted; }
+.nucleosome-theme .version-warning {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -nu-secondary;
+}
+.nucleosome-theme .button.compact { -fx-padding: 6 11; -fx-min-height: 34; }
+.nucleosome-theme .button.button-danger { -fx-text-fill: -nu-secondary; -fx-border-color: -nu-accent; }
+.nucleosome-theme .button.button-danger:hover { -fx-background-color: -nu-soft; }
+.nucleosome-theme .scan-clean,
+.nucleosome-theme .scan-alert {
+    -fx-background-radius: 9;
+    -fx-border-radius: 9;
+    -fx-padding: 8 12;
+    -fx-line-spacing: 3;
+    -fx-font-size: 13px;
+}
+.nucleosome-theme .scan-clean { -fx-background-color: -nu-surface; -fx-text-fill: -nu-muted; }
+.nucleosome-theme .scan-alert {
+    -fx-background-color: -nu-selected;
+    -fx-border-color: -nu-secondary;
+    -fx-border-width: 0 0 0 4;
+    -fx-text-fill: -nu-ink;
+    -fx-font-weight: bold;
+}
+.nucleosome-theme .text-area.reader { -fx-padding: 0; -fx-background-radius: 10; -fx-border-radius: 10; }
+.nucleosome-theme .text-area.reader .content {
+    -fx-background-color: -nu-background;
+    -fx-padding: 14 18;
+    -fx-background-radius: 10;
+}
+.nucleosome-theme .text-area.reader .text { -fx-line-spacing: 4; }
+.nucleosome-theme .pdf-scroll,
+.nucleosome-theme .pdf-scroll > .viewport {
+    -fx-background-color: -nu-surface;
+    -fx-background-radius: 10;
+}
+.nucleosome-theme .pdf-scroll { -fx-border-color: -nu-border; -fx-border-radius: 10; -fx-padding: 0; }
+.nucleosome-theme .pdf-paper { -fx-padding: 16 12; }
+.nucleosome-theme .pdf-paper .image-view { -fx-effect: dropshadow(gaussian, rgba(128,80,55,0.22), 12, 0.1, 0, 2); }
+.nucleosome-theme .audit-flag { -fx-text-fill: -nu-secondary; }
+.nucleosome-theme .status-line { -fx-padding: 0 0 0 4; }
+.nucleosome-theme .status-ok { -fx-text-fill: -nu-ink; }
+.nucleosome-theme .status-info { -fx-text-fill: -nu-primary; -fx-font-weight: bold; }
+.nucleosome-theme .status-error { -fx-text-fill: -nu-secondary; -fx-font-weight: bold; }

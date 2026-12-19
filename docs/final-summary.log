@@ -1,0 +1,9 @@
+start 2026-12-19T22:34:57.2012204+09:00
+os Microsoft Windows 11 Home 10.0.26300 build 26300 AMD64
+jdk java version "24.0.2" 2025-07-15
+build      exit=0  30.6s
+smoke      exit=0  19.6s
+package    exit=0  4.3s
+exe        exit=0  24.6s
+release    exit=0  7.3s
+ALL PASS 2026-12-19T22:36:24.2520181+09:00

@@ -1,0 +1,13 @@
+# build output, Maven caches, packaged app, test vaults
+target/
+*.zip
+*.sqlite
+*.sqlite-*
+*.db
+vault.lock
+# IDE / tool state
+.vscode/
+.idea/
+.github/modernize/
+# raw evidence from earlier technical gates (kept locally only)
+tech-validation/evidence/

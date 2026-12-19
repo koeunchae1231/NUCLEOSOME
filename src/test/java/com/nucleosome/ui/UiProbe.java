@@ -76,7 +76,7 @@ public final class UiProbe {
                 int[] pixels=new int[w*h];
                 img.getPixelReader().getPixels(0,0,w,h,javafx.scene.image.PixelFormat.getIntArgbInstance(),pixels,0,w);
                 copy.setRGB(0,0,w,h,pixels,0,w);
-                javax.imageio.ImageIO.write(copy,"png",Path.of("docs/desktop-"+name+".png").toFile());
+                javax.imageio.ImageIO.write(copy,"png",Path.of("docs/images/desktop-"+name+".png").toFile());
                 return null;
             });
         }

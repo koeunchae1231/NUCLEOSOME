@@ -58,7 +58,7 @@ if($Mode -eq 'release'){
     $lines=foreach($item in @($zip,"$src\NUCLEOSOME.exe","$src\app\nucleosome-1.0.0.jar")){
         (Get-FileHash -Algorithm SHA256 -LiteralPath $item).Hash+'  '+(Split-Path -Leaf $item)
     }
-    [IO.File]::WriteAllLines("$PSScriptRoot\docs\desktop-hashes.sha256",[string[]]$lines,(New-Object Text.UTF8Encoding $false))
+    [IO.File]::WriteAllLines("$PSScriptRoot\docs\evidence\desktop-hashes.sha256",[string[]]$lines,(New-Object Text.UTF8Encoding $false))
     Write-Output "PASS release ZIP: $matched/$($files.Count) entries SHA-256 match, source $bytes bytes, zip $((Get-Item -LiteralPath $zip).Length) bytes"
     return
 }

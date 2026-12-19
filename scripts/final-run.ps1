@@ -1,18 +1,18 @@
 # Final verification sequence, started by scripts\final-run.cmd (build+JUnit, real JavaFX smoke, jpackage, EXE test, release ZIP).
-# Each step's full output goes to docs\final-<step>.log; summary to docs\final-summary.log.
+# Each step's full output goes to docs\evidence\final-<step>.log; summary to docs\evidence\final-summary.log.
 $ErrorActionPreference='Continue'
 $root=(Resolve-Path "$PSScriptRoot\..").Path
 Set-Location $root
 $summary=New-Object System.Collections.Generic.List[string]
 $utf8=New-Object Text.UTF8Encoding $false
-function Save(){[IO.File]::WriteAllLines("$root\docs\final-summary.log",[string[]]$summary,$utf8)}
+function Save(){[IO.File]::WriteAllLines("$root\docs\evidence\final-summary.log",[string[]]$summary,$utf8)}
 function Step([string]$name,[string]$file,[string]$mode){
     $sw=[Diagnostics.Stopwatch]::StartNew()
     $args2=@('-NoProfile','-ExecutionPolicy','Bypass','-File',$file)
     if($mode){$args2+=$mode}
     $out=& powershell.exe @args2 2>&1 | ForEach-Object {"$_"}
     $code=$LASTEXITCODE; $sw.Stop()
-    [IO.File]::WriteAllLines("$root\docs\final-$name.log",[string[]]$out,$utf8)
+    [IO.File]::WriteAllLines("$root\docs\evidence\final-$name.log",[string[]]$out,$utf8)
     $line="{0,-10} exit={1}  {2:N1}s" -f $name,$code,$sw.Elapsed.TotalSeconds
     $summary.Add($line); Save
     if($code -ne 0){$summary.Add("STOPPED at $name"); Save; exit 1}
@@ -25,7 +25,7 @@ Save
 Get-Process -Name NUCLEOSOME -ErrorAction SilentlyContinue | ForEach-Object {$summary.Add("warning: NUCLEOSOME already running pid $($_.Id)")}
 Step 'build' "$root\desktop.ps1" 'build'
 $reports=Get-ChildItem "$root\target\desktop\surefire-reports\*.txt" | ForEach-Object {Get-Content -LiteralPath $_.FullName -Encoding UTF8}
-[IO.File]::WriteAllLines("$root\docs\final-junit.txt",[string[]]$reports,$utf8)
+[IO.File]::WriteAllLines("$root\docs\evidence\final-junit.txt",[string[]]$reports,$utf8)
 Step 'smoke' "$root\desktop.ps1" 'smoke'
 Step 'package' "$root\desktop.ps1" 'package'
 Step 'exe' "$root\verify-windows.ps1" ''

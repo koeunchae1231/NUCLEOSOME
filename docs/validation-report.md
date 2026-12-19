@@ -6,7 +6,7 @@
 
 - D:\Projects\NUCLEOSOME은 Git 저장소가 아니므로 기준 커밋이나 diff가 없다. 루트 AGENTS·README·래퍼와 독립 STEP02/03 파일은 발견되지 않았다. 루트 지시서와 부록, 기존 시험 기록을 사용했다. 초기 Java 소스는 Theme, ThemePreview, SetupWizard뿐이었다.
 - Windows Core 26H2 build 26300, JDK 24.0.2, JavaFX 24.0.2, Maven 3.9.11, SQLite JDBC 3.45.3.0, WinSQLite 3.53.4, .NET Framework64 csc v4.0.30319, LibreOffice 26.8.3.1 파일 확인. Tesseract는 PATH 및 기본 설치 경로에서 미발견. 실제 OCR 및 서비스용 Java 네이티브 브리지 미검증.
-- PATH에 mvn이 없고 기본 캐시의 resources 플러그인 해석이 실패했다. 기존 target/verification/apache-maven-3.9.11/bin/mvn.cmd -o "-Dmaven.repo.local=$PWD\target\verification\m2" test는 성공했고 시험 소스가 없었다. 로컬 캐시에서 SQLite와 SLF4J를 복사했다. 사용자 승인으로 Maven Central에서 Bouncy Castle 1.83, PDFBox·FontBox·PDFBox IO 3.0.6, commons-logging 1.3.5를 받았다. [목록 및 해시](libraries.sha256). Maven 캐시는 기존 증거와 함께 보존했다.
+- PATH에 mvn이 없고 기본 캐시의 resources 플러그인 해석이 실패했다. 기존 target/verification/apache-maven-3.9.11/bin/mvn.cmd -o "-Dmaven.repo.local=$PWD\target\verification\m2" test는 성공했고 시험 소스가 없었다. 로컬 캐시에서 SQLite와 SLF4J를 복사했다. 사용자 승인으로 Maven Central에서 Bouncy Castle 1.83, PDFBox·FontBox·PDFBox IO 3.0.6, commons-logging 1.3.5를 받았다. [목록 및 해시](evidence/libraries.sha256). Maven 캐시는 기존 증거와 함께 보존했다.
 - [README 명령](../README.md)의 test는 clean package 이후 별도 javac와 jar, Checks를 실행한다. 최종 종료 코드 0, [합성 검증 107개 통과](checks.log). 이는 단언 수이며 제품 요건 통과 건수가 아니다. [경고](runtime-warnings.log)는 Guice의 Unsafe 사용과 SLF4J 바인딩 미설치다. JavaFX도 Unsafe 경고가 있다. 자체 감사 테이블을 별도로 시험했다.
 - 첫 UI 실행에서 하위 클래스 기준 CSS 조회 오류, 초기 T02에서 설정 응답 재전송 시 로그인 요구 오류를 재현했다. 고정 클래스 리소스 조회와 동일 설정 요청의 완료 결과 반환으로 수정했다. [초기 UI](ui-initial.log) · [초기 합성 시험](checks-initial.log). 테스트 단언을 제거하지 않았다.
 
@@ -27,7 +27,7 @@ T 번호는 [요구사항 추적표](implementation-matrix.md)와 [Checks](../sr
 | T09 | PARTIAL | 검사·동의 누락, 다른 버전, 후보 바이트 변경 거부. 동시 승인 16건 중 1건 등록. 검증한 복사본만 암호화 | 동일 JVM의 HMAC 키. 독립 서명자·서버 인입 검증 및 실제 파일 교체 미검증 |
 | T10 | PARTIAL | 임시 인증서 신뢰 저장소와 127.0.0.1 HTTPS POST로 승인 PDF 200, 잘못된 링크·암호·다운로드·철회 4건 403. 메모리 7일 경계·기존 세션 무효화 확인 | UI는 메모리 공유. 서버 업로드·독립 키 저장·디스크 삭제·90일 접근 로그·응답 유실 복구 없음 |
 | T11 | PARTIAL | 2행 감사 체인의 끝 삭제·이벤트 수정·첫 행 삭제를 각각 탐지 | 메모리 체크포인트, 단일 DB. 서비스별 키 보호·재시작·정기 검사·보존 연속성 없음 |
-| T12 | PARTIAL | 실제 자식 JVM IPC 및 [JavaFX 버튼 16단계](ui.log) 통과. 1030×600 창에서 [재검사](review-6.png)와 [잠금 후 거부](review-15.png) 캡처 | 시연 마법사 진입은 자동화에서 건너뜀. 실제 자격 등록·PDF 시각 미리보기·긴 이름·배율별 검증 미완료 |
+| T12 | PARTIAL | 실제 자식 JVM IPC 및 [JavaFX 버튼 16단계](ui.log) 통과. 1030×600 창에서 [재검사](images/review-6.png)와 [잠금 후 거부](images/review-15.png) 캡처 | 시연 마법사 진입은 자동화에서 건너뜀. 실제 자격 등록·PDF 시각 미리보기·긴 이름·배율별 검증 미완료 |
 
 ## 게이트와 원복
 

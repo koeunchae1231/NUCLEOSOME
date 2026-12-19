@@ -1,6 +1,6 @@
 # NUCLEOSOME 1.0 요구사항 및 검증 보고서
 
-**최종 실행**: 2026-12-19 22:34~22:36 (KST), Windows 11 Home 26H2 build 26300 x64, JDK 24.0.2, Maven 3.9.11(오프라인), JavaFX 24.0.2, Spring Boot 3.5.7, SQLite JDBC 3.45.3.0. 저장소는 Git이 아니므로 커밋 대신 [산출물 SHA-256](desktop-hashes.sha256)으로 결과물을 식별한다.
+**최종 실행**: 2026-12-19 22:34~22:36 (KST), Windows 11 Home 26H2 build 26300 x64, JDK 24.0.2, Maven 3.9.11(오프라인), JavaFX 24.0.2, Spring Boot 3.5.7, SQLite JDBC 3.45.3.0. 저장소는 Git이 아니므로 커밋 대신 [산출물 SHA-256](evidence/desktop-hashes.sha256)으로 결과물을 식별한다.
 
 **판정 범위**는 한 PC의 단일 사용자 TXT·PDF 보관함(축소 범위)이다. PASS는 아래에 적은 케이스를 실제로 실행한 결과에만 해당한다. 과거 81개 요구사항, 58개 기술 시험, 합성 데모의 107개 단언, GATE-01~05 판정은 이 집계에 넣지 않았다.
 
@@ -10,12 +10,12 @@
 
 | 단계 | 실제 결과 | 소요 | 증거 |
 |---|---|---|---|
-| Maven clean package (오프라인) | BUILD SUCCESS | 30.6초(Maven 26.9초) | [final-build.log](final-build.log) |
-| JUnit | **15개 실행, 성공 15, 실패 0, 오류 0, 건너뜀 0** (통합 11개 12.70초, 단위 4개 0.005초) | 위에 포함 | [final-junit.txt](final-junit.txt) |
-| 실제 JavaFX (JDK 런타임) | 두 JVM 연속 실행 PASS. 1차 버튼 조작 12회, 2차 9회(오입력 1회 포함) | 19.6초 | [final-smoke.log](final-smoke.log) |
-| jpackage 앱 이미지 | 성공 | 4.3초 | [final-summary.log](final-summary.log) |
-| Windows EXE | 임시 사용자 홈에서 네이티브 실행기 → JavaFX 창 → SQLite 생성 → 정상 종료(코드 0). 이어서 **패키지 내장 런타임**으로 같은 UI 시나리오 2회 PASS | 24.6초 | [final-exe.log](final-exe.log) |
-| 배포 ZIP | 252개 파일, 원본 170,734,173바이트, ZIP 91,429,266바이트. **ZIP 항목 252개 각각의 SHA-256이 원본과 일치**, 항목 경로는 표준 `/` 구분자 | 7.3초 | [final-release.log](final-release.log) |
+| Maven clean package (오프라인) | BUILD SUCCESS | 30.6초(Maven 26.9초) | [final-build.log](evidence/final-build.log) |
+| JUnit | **15개 실행, 성공 15, 실패 0, 오류 0, 건너뜀 0** (통합 11개 12.70초, 단위 4개 0.005초) | 위에 포함 | [final-junit.txt](evidence/final-junit.txt) |
+| 실제 JavaFX (JDK 런타임) | 두 JVM 연속 실행 PASS. 1차 버튼 조작 12회, 2차 9회(오입력 1회 포함) | 19.6초 | [final-smoke.log](evidence/final-smoke.log) |
+| jpackage 앱 이미지 | 성공 | 4.3초 | [final-summary.log](evidence/final-summary.log) |
+| Windows EXE | 임시 사용자 홈에서 네이티브 실행기 → JavaFX 창 → SQLite 생성 → 정상 종료(코드 0). 이어서 **패키지 내장 런타임**으로 같은 UI 시나리오 2회 PASS | 24.6초 | [final-exe.log](evidence/final-exe.log) |
+| 배포 ZIP | 252개 파일, 원본 170,734,173바이트, ZIP 91,429,266바이트. **ZIP 항목 252개 각각의 SHA-256이 원본과 일치**, 항목 경로는 표준 `/` 구분자 | 7.3초 | [final-release.log](evidence/final-release.log) |
 
 같은 소스를 작업 환경(Linux, JDK 25 `--release 24`)에서도 컴파일하고 JUnit 15개를 실행해 모두 통과했다. 이 결과는 Windows 판정에 넣지 않은 보조 확인이다.
 
@@ -57,7 +57,7 @@
 
 - **1차 실행**: 저장소 생성 → TXT 등록(자동 선택, 탐지 "이메일", "최신 버전 v1", "4줄") → 분류 저장 → 검색("1건") → 새 버전 → 과거 v1 열람("과거 버전 v1") → 복원("최신 버전 v3") → 최소 창 스크린샷 → 초기화(선택 유지) → 휴지통 → 휴지통 화면 → 복원 → 감사("체인 검증 일치", 8건 이상) → 잠금 후 문서 화면 사라짐 확인.
 - **2차 실행**(새 JVM): 오입력 → 거부 확인 → 로그인 → 이전 TXT 내용·태그 확인 → 2쪽 PDF 등록(쪽 표시 "1 / 2", 탐지 "이메일") → 최소 창 → 다음·이전 → 휴지통 → 영구 삭제 → 잠금.
-- 스크린샷: [초기 설정](desktop-setup.png), [보관함](desktop-library.png), [과거 버전](desktop-version.png), [최소 창](desktop-library-min.png), [휴지통](desktop-trash.png), [감사](desktop-audit.png), [PDF·최소 창](desktop-pdf.png). 실제 사용자 문서나 비밀번호는 쓰지 않았다.
+- 스크린샷: [초기 설정](images/desktop-setup.png), [보관함](images/desktop-library.png), [과거 버전](images/desktop-version.png), [최소 창](images/desktop-library-min.png), [휴지통](images/desktop-trash.png), [감사](images/desktop-audit.png), [PDF·최소 창](images/desktop-pdf.png). 실제 사용자 문서나 비밀번호는 쓰지 않았다.
 
 ## 4. 이전 작업(Codex) 결과와의 구분
 

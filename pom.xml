@@ -34,7 +34,6 @@
     <directory>${project.basedir}/target/desktop</directory>
     <resources>
       <resource><directory>src/main/resources</directory></resource>
-      <resource><directory>.</directory><includes><include>NULOGO.png</include></includes></resource>
     </resources>
     <plugins>
       <plugin>

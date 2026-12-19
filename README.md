@@ -8,11 +8,11 @@ JavaFX 데스크톱 화면과 Spring Boot REST API, SQLite를 연동하여 문�
 
 외부 서버에 원본 문서를 전송하지 않는 단일 사용자 로컬 보관함을 대상으로 함.
 
-![문서 보관함](docs/desktop-library.png)
+![문서 보관함](docs/images/desktop-library.png)
 
 | 버전 관리 | PDF 미리보기 | 감사 기록 |
 |---|---|---|
-| ![과거 버전 열람](docs/desktop-version.png) | ![PDF 미리보기](docs/desktop-pdf.png) | ![감사 기록](docs/desktop-audit.png) |
+| ![과거 버전 열람](docs/images/desktop-version.png) | ![PDF 미리보기](docs/images/desktop-pdf.png) | ![감사 기록](docs/images/desktop-audit.png) |
 
 ## 2. 주요 기능
 
@@ -95,7 +95,7 @@ SQLite
 
 검증 결과는 정해진 시험 환경과 축소된 1.0 구현 범위에 한정되며, 외부 보안 인증이나 모든 공격에 대한 방어를 의미하지 않음.
 
-[요구사항별 검증 보고서](docs/desktop-validation.md) · [실행 요약](docs/final-summary.log) · [JUnit 결과](docs/final-junit.txt) · [산출물 해시](docs/desktop-hashes.sha256)
+[요구사항별 검증 보고서](docs/desktop-validation.md) · [실행 요약](docs/evidence/final-summary.log) · [JUnit 결과](docs/evidence/final-junit.txt) · [산출물 해시](docs/evidence/desktop-hashes.sha256)
 
 ## 6. 문제 해결 및 개선
 
@@ -161,7 +161,10 @@ src/test/java/com/nucleosome/
 |-- local/       통합·단위 테스트
 `-- ui/          JavaFX 실행 검증
 scripts/         전체 빌드 및 배포 검증
-docs/            설계 문서, 검증 보고서, 실행 로그
+docs/            설계·API·검증 문서
+|-- design/      요구사항 기준서, 시스템 설계도(docx)
+|-- images/      화면 캡처
+`-- evidence/    실행 로그, JUnit 결과, 해시
 tech-validation/ 초기 기술 검증 자료
 ```
 
@@ -171,7 +174,7 @@ tech-validation/ 초기 기술 검증 자료
 | [API 명세](docs/desktop-api.md) | REST API 요청·응답 및 오류 처리 |
 | [검증 보고서](docs/desktop-validation.md) | 요구사항별 판정, 시험 환경, 검증 근거 및 한계 |
 | [핵심 기술 설명](docs/desktop-interview.md) | 주요 구현 기술과 설계 근거 |
-| [초기 설계](NUCLEOSOME_CODEX_ONE_SHOT.md) · [추적표](docs/implementation-matrix.md) | 초기 설계 범위 및 개발 이력 |
+| [요구사항 기준서](docs/design/NUCLEOSOME_통합_요구사항_기준서_v0.5.docx) · [시스템 설계도](docs/design/NUCLEOSOME_최종_시스템_설계도_v1.1_20261122.docx) · [추적표](docs/implementation-matrix.md) | 초기 설계 범위 및 개발 이력 |
 | [이전 기술 검증](tech-validation/) · [합성 데모](docs/review-readme.md) · [인계 기록](docs/handoff.md) | 이전 단계 자료(현재 1.0 검증과 별도) |
 
 로컬 DB·키·시험 저장소·빌드 산출물·개발 환경 정보는 공개 저장소에서 제외했음. 이전 기술 검증의 `evidence/` 참조는 로컬 보존본 기준임.

@@ -20,7 +20,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File tech-validation/Gate01B-
 
 ## 변경 위치
 
-- pom.xml과 review.ps1은 검토 의존성과 빌드 경로를 분리한다. SetupWizard는 기존 스타일 경로와 확장 진입점만 조정했다. Theme, CSS, 로고는 유지했다.
+- pom.xml과 scripts/review.ps1은 검토 의존성과 빌드 경로를 분리한다. SetupWizard는 기존 스타일 경로와 확장 진입점만 조정했다. Theme, CSS, 로고는 유지했다.
 - src/review/java/com/nucleosome/review 아래 ReviewApp, Client, Worker가 UI·IPC를 연결한다. Vault, Jobs, Keys, Crypto, Recovery가 저장·인증과 복구를 처리한다. Publication, Loopback, Checks가 합성 승인·전송과 검증을 담당한다.
 - tech-validation/Gate01BProbe.cs와 Gate01B-admin.ps1은 시험 전용이다. [검증 결과](validation-report.md)의 미완료 목록과 [추적표](implementation-matrix.md)를 함께 갱신한다.
 

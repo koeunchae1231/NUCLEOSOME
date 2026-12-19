@@ -147,7 +147,7 @@ public final class ReviewApp extends SetupWizard {
         var pixels=image.getPixelReader();
         for(int y=0;y<height;y++) for(int x=0;x<width;x++)copy.setRGB(x,y,pixels.getArgb(x,y));
         try {
-            javax.imageio.ImageIO.write(copy,"png",new java.io.File("docs/review-"+index+".png"));
+            javax.imageio.ImageIO.write(copy,"png",new java.io.File("docs/images/review-"+index+".png"));
         } catch(java.io.IOException error){fail();}
     }
     @Override public void stop() throws Exception {
